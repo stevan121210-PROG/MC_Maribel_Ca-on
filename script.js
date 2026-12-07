@@ -76,7 +76,7 @@ async function loadHomepageEvents() {
   }
 
   if (location.protocol === "file:") {
-    showEventsMessage("Inicia el servidor con node server.js para cargar las promociones y novedades.");
+    showEventsMessage("No se puede conectar con el servidor.");
     return;
   }
 
