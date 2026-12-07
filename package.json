@@ -1,0 +1,12 @@
+{
+  "name": "mc-maribel-canon-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web corporativo de MC Maribel Cañón Estética & Cosmetología",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf7f1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administración | MC Maribel Cañón</title>
+    <link rel="icon" href="logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="MC Maribel Cañón, página de inicio">
+          <img src="logo.jpeg" alt="" width="58" height="58">
+          <span class="brand-name">
+            <strong>MC Maribel Cañón</strong>
+            <span>Estética &amp; Cosmetología</span>
+          </span>
+        </a>
+        <span class="admin-badge">Panel privado</span>
+      </div>
+    </header>
+
+    <main class="admin-main section-wrap" id="contenido">
+      <div class="admin-heading">
+        <p class="eyebrow"><span></span> Administración</p>
+        <h1>Tu espacio de <em>gestión.</em></h1>
+        <p>Administra las cuentas y las novedades que aparecen en la página de inicio.</p>
+      </div>
+
+      <div class="admin-notice" id="admin-notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="admin-panel auth-panel" id="setup-view" hidden>
+        <p class="eyebrow"><span></span> Primer acceso</p>
+        <h2>Crear administrador principal</h2>
+        <p class="panel-description">
+          Crea la primera cuenta. La clave de configuración se define en el servidor
+          y solo se utiliza para este paso.
+        </p>
+        <p class="setup-help" id="setup-help"></p>
+        <form class="admin-form" id="setup-form">
+          <label class="form-field">
+            <span>Clave de configuración</span>
+            <input name="setupKey" type="password" autocomplete="off" required minlength="16">
+          </label>
+          <label class="form-field">
+            <span>Nombre de usuario</span>
+            <input name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._\x2D]{3,32}">
+          </label>
+          <label class="form-field">
+            <span>Contraseña (mínimo 12 caracteres)</span>
+            <input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          </label>
+          <button class="button button-dark" type="submit">Crear cuenta principal <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="admin-panel auth-panel" id="login-view" hidden>
+        <p class="eyebrow"><span></span> Acceso privado</p>
+        <h2>Iniciar sesión</h2>
+        <p class="panel-description">Ingresa con tu usuario administrador.</p>
+        <form class="admin-form" id="login-form">
+          <label class="form-field">
+            <span>Nombre de usuario</span>
+            <input name="username" type="text" autocomplete="username" required>
+          </label>
+          <label class="form-field">
+            <span>Contraseña</span>
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button button-dark" type="submit">Entrar al panel <span aria-hidden="true">↗</span></button>
+        </form>
+        <a class="admin-home-link" href="/">Volver al sitio principal</a>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <div class="session-bar">
+          <div>
+            <span class="session-label">Sesión activa</span>
+            <p id="session-user"></p>
+          </div>
+          <button class="button button-outline" id="logout-button" type="button">Cerrar sesión <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel events-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow"><span></span> Página de inicio</p>
+                <h2>Promociones y novedades</h2>
+              </div>
+              <span class="panel-count" id="event-count">0 publicadas</span>
+            </div>
+            <p class="panel-description">
+              Las publicaciones activas aparecerán en la sección de novedades del sitio.
+            </p>
+            <form class="admin-form event-form" id="event-form">
+              <div class="form-row">
+                <label class="form-field">
+                  <span>Título</span>
+                  <input name="title" type="text" required minlength="3" maxlength="80">
+                </label>
+                <label class="form-field">
+                  <span>Tipo</span>
+                  <select name="kind" required>
+                    <option value="promotion">Promoción</option>
+                    <option value="news">Novedad</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Fecha (opcional)</span>
+                  <input name="date" type="date">
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Descripción</span>
+                <textarea name="description" rows="4" required maxlength="600"></textarea>
+              </label>
+              <label class="checkbox-field">
+                <input name="active" type="checkbox" checked>
+                <span>Mostrar en la página de inicio al publicar</span>
+              </label>
+              <button class="button button-dark" type="submit">Añadir publicación <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="admin-list-heading">
+              <h3>Publicaciones</h3>
+            </div>
+            <div class="managed-list" id="events-list"></div>
+          </section>
+
+          <section class="admin-panel">
+            <p class="eyebrow"><span></span> Accesos</p>
+            <h2>Administradores</h2>
+            <p class="panel-description">Crea cuentas para otras personas que gestionarán el sitio.</p>
+            <form class="admin-form" id="user-form">
+              <label class="form-field">
+                <span>Nuevo nombre de usuario</span>
+                <input name="username" type="text" autocomplete="off" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._\x2D]{3,32}">
+              </label>
+              <label class="form-field">
+                <span>Contraseña (mínimo 12 caracteres)</span>
+                <input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+              </label>
+              <button class="button button-dark" type="submit">Crear administrador <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="admin-list-heading">
+              <h3>Cuentas registradas</h3>
+            </div>
+            <div class="managed-list compact-list" id="users-list"></div>
+          </section>
+
+          <section class="admin-panel">
+            <p class="eyebrow"><span></span> Seguridad de la cuenta</p>
+            <h2>Cambiar credenciales</h2>
+            <p class="panel-description">Confirma tu contraseña actual. Deja en blanco lo que no quieras cambiar.</p>
+            <form class="admin-form" id="credentials-form">
+              <label class="form-field">
+                <span>Contraseña actual</span>
+                <input name="currentPassword" type="password" autocomplete="current-password" required>
+              </label>
+              <label class="form-field">
+                <span>Nuevo nombre de usuario (opcional)</span>
+                <input name="username" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\x2D]{3,32}">
+              </label>
+              <label class="form-field">
+                <span>Nueva contraseña (mínimo 12 caracteres)</span>
+                <input name="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128">
+              </label>
+              <button class="button button-dark" type="submit">Guardar credenciales <span aria-hidden="true">↗</span></button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
