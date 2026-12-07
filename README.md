@@ -1,33 +1,48 @@
 # MC Maribel Cañón
 
-Sitio corporativo y panel administrativo con almacenamiento local en el servidor.
+Sitio corporativo estático en Vercel, con funciones para administración. MongoDB almacena únicamente las cuentas de administrador; las promociones y novedades se guardan en un Blob privado de Vercel.
 
-## Iniciar el sitio
+## Preparar los servicios
 
-Se requiere Node.js 18 o posterior. En PowerShell, desde esta carpeta:
+1. Crea una base de datos en MongoDB Atlas y un usuario con permisos de lectura y escritura solo en esa base.
+2. Crea un almacén **Private Blob** en el proyecto de Vercel y conéctalo al proyecto. Vercel configura la autenticación OIDC para las funciones.
+3. En **Vercel → Project Settings → Environment Variables**, configura:
+   - `MONGODB_URI`: cadena de conexión de Atlas.
+   - `MONGODB_DB`: nombre de la base de datos.
+   - `ADMIN_SESSION_SECRET`: secreto aleatorio de al menos 32 caracteres.
+   - `ADMIN_SETUP_KEY`: clave temporal de al menos 16 caracteres para crear la primera cuenta.
+4. En Atlas, permite la conexión desde el proyecto Vercel mediante una opción de red compatible con tu plan. No publiques la cadena de conexión ni la incluyas en el código.
 
-```powershell
-node .\server.js
-```
-
-Abre `http://localhost:3000`. El panel independiente está en `http://localhost:3000/admin`; no hay un enlace a él desde la página pública.
-
-## Primer acceso administrativo
-
-Antes del primer inicio, define una clave de configuración temporal en PowerShell:
-
-```powershell
-$env:ADMIN_SETUP_KEY = "elige-una-clave-larga-y-unica-de-al-menos-16-caracteres"
-node .\server.js
-```
-
-En `/admin`, usa esa clave para crear la primera cuenta. Las contraseñas se guardan como hashes y no se muestran en el panel. Tras crearla, detén el servidor con `Ctrl+C`, elimina la clave temporal y vuelve a iniciarlo:
+Puedes generar un secreto desde PowerShell con:
 
 ```powershell
-$env:ADMIN_SETUP_KEY = $null
-node .\server.js
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ```
 
-Los administradores, promociones y novedades se almacenan en `.data/admin-store.json`, excluido del control de versiones. Las publicaciones activas aparecen en la sección de novedades de la página de inicio. Las sesiones duran hasta ocho horas y se cierran al reiniciar el servidor.
+Usa una clave distinta para `ADMIN_SETUP_KEY`. Configúrala como variable de entorno, no en el frontend.
 
-El servidor escucha solo en `127.0.0.1` por defecto. Para publicar el sitio en internet hace falta configurar un servidor HTTPS y un entorno de alojamiento apropiado; no expongas este servidor local directamente.
+## Desarrollo local
+
+Se requiere Node.js 20.19 o posterior. Instala dependencias y vincula la carpeta al proyecto de Vercel:
+
+```powershell
+npm.cmd install
+npx.cmd vercel login
+npx.cmd vercel link
+npx.cmd vercel env pull .env.local
+npx.cmd vercel dev
+```
+
+Abre `http://localhost:3000`. El panel independiente está en `http://localhost:3000/admin`; la portada no enlaza al panel. La primera visita al panel permite crear una cuenta usando `ADMIN_SETUP_KEY`. Después, elimina esa variable de entorno en Vercel.
+
+## Publicar
+
+Configura las variables anteriores en los entornos **Production** y **Preview**, y despliega el proyecto desde Vercel o con:
+
+```powershell
+npx.cmd vercel --prod
+```
+
+Las publicaciones activas aparecen en la sección **Lo nuevo en MC**. El Blob es privado y la función pública solo entrega el contenido de los eventos. Las contraseñas se guardan como hashes; la sesión usa una cookie firmada, HTTP-only y de duración limitada.
+
+Para producción, configura también protección contra intentos repetidos de inicio de sesión mediante Vercel Firewall. El límite en memoria de las funciones es una protección adicional de mejor esfuerzo, no un limitador distribuido.

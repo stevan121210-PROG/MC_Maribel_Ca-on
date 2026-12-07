@@ -57,7 +57,7 @@ function showSetup(setupAvailable) {
   setupForm.querySelector('button[type="submit"]').disabled = !setupAvailable;
   setupHelp.textContent = setupAvailable
     ? "Usa la clave ADMIN_SETUP_KEY definida al iniciar el servidor. Elige una contraseña de al menos 12 caracteres."
-    : "El administrador del servidor debe configurar ADMIN_SETUP_KEY para habilitar la creación de la primera cuenta.";
+    : "El administrador debe configurar ADMIN_SETUP_KEY y ADMIN_SESSION_SECRET para habilitar la creación de la primera cuenta.";
 }
 
 function showLogin() {

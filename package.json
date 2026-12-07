@@ -3,10 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Sitio web corporativo de MC Maribel Cañón Estética & Cosmetología",
-  "scripts": {
-    "start": "node server.js"
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {
+    "vercel": "^68.6.0"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19.0"
   }
 }
